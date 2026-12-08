@@ -31,3 +31,24 @@ service touchfw /system/bin/sh /system/bin/touchfw.sh
 
 on boot
     start touchfw
+
+
+service recdump /system/bin/sh /system/bin/recdump.sh
+    user root
+    group root
+    disabled
+    oneshot
+    seclabel u:r:recovery:s0
+
+on boot
+    start recdump
+
+service persistmount /system/bin/sh /system/bin/persistmount.sh
+    user root
+    group root
+    disabled
+    oneshot
+    seclabel u:r:recovery:s0
+
+on boot
+    start persistmount
